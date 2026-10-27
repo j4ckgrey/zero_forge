@@ -1,7 +1,7 @@
 {
   "id": "zero.forge",
   "name": "Forge",
-  "version": "2.0.7",
+  "version": "2.0.8",
   "description": "Streams for movies and shows: indexers (Torrentio, Zilean, Torznab/Newznab, Comet, EasyNews, TorBox search, Stremio addons) resolved through debrid or usenet — with a built-in usenet engine. Offers debrid to other add-ons, and books over usenet.",
   "resources": [
     "stream",
@@ -1396,7 +1396,8 @@
                 {
                   "key": "enabled",
                   "label": "On",
-                  "format": "bool"
+                  "format": "bool",
+                  "action": "source-toggle"
                 },
                 {
                   "key": "health",
@@ -1407,10 +1408,6 @@
                 {
                   "action": "source-test",
                   "label": "Test"
-                },
-                {
-                  "action": "source-toggle",
-                  "label": "On / off"
                 },
                 {
                   "action": "source-delete",
@@ -1522,7 +1519,8 @@
                 {
                   "key": "enabled",
                   "label": "On",
-                  "format": "bool"
+                  "format": "bool",
+                  "action": "account-toggle"
                 },
                 {
                   "key": "health",
@@ -1533,10 +1531,6 @@
                 {
                   "action": "account-test",
                   "label": "Test"
-                },
-                {
-                  "action": "account-toggle",
-                  "label": "On / off"
                 },
                 {
                   "action": "account-delete",
@@ -1631,11 +1625,7 @@
                 "usenet_password",
                 "usenet_connections",
                 "usenet_stream_port"
-              ]
-            },
-            {
-              "kind": "buttons",
-              "id": "usenet-tools",
+              ],
               "buttons": [
                 {
                   "action": "usenet-test",

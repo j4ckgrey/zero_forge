@@ -9115,7 +9115,7 @@ async function subtitles(type, id, extra) {
 var manifest_default = {
   id: "zero.forge",
   name: "Forge",
-  version: "2.0.7",
+  version: "2.0.8",
   description: "Streams for movies and shows: indexers (Torrentio, Zilean, Torznab/Newznab, Comet, EasyNews, TorBox search, Stremio addons) resolved through debrid or usenet \u2014 with a built-in usenet engine. Offers debrid to other add-ons, and books over usenet.",
   resources: [
     "stream",
@@ -10510,7 +10510,8 @@ var manifest_default = {
                 {
                   key: "enabled",
                   label: "On",
-                  format: "bool"
+                  format: "bool",
+                  action: "source-toggle"
                 },
                 {
                   key: "health",
@@ -10521,10 +10522,6 @@ var manifest_default = {
                 {
                   action: "source-test",
                   label: "Test"
-                },
-                {
-                  action: "source-toggle",
-                  label: "On / off"
                 },
                 {
                   action: "source-delete",
@@ -10636,7 +10633,8 @@ var manifest_default = {
                 {
                   key: "enabled",
                   label: "On",
-                  format: "bool"
+                  format: "bool",
+                  action: "account-toggle"
                 },
                 {
                   key: "health",
@@ -10647,10 +10645,6 @@ var manifest_default = {
                 {
                   action: "account-test",
                   label: "Test"
-                },
-                {
-                  action: "account-toggle",
-                  label: "On / off"
                 },
                 {
                   action: "account-delete",
@@ -10745,11 +10739,7 @@ var manifest_default = {
                 "usenet_password",
                 "usenet_connections",
                 "usenet_stream_port"
-              ]
-            },
-            {
-              kind: "buttons",
-              id: "usenet-tools",
+              ],
               buttons: [
                 {
                   action: "usenet-test",
