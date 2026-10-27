@@ -9115,7 +9115,7 @@ async function subtitles(type, id, extra) {
 var manifest_default = {
   id: "zero.forge",
   name: "Forge",
-  version: "2.0.6",
+  version: "2.0.7",
   description: "Streams for movies and shows: indexers (Torrentio, Zilean, Torznab/Newznab, Comet, EasyNews, TorBox search, Stremio addons) resolved through debrid or usenet \u2014 with a built-in usenet engine. Offers debrid to other add-ons, and books over usenet.",
   resources: [
     "stream",
@@ -9173,21 +9173,65 @@ var manifest_default = {
         key: "resolutions",
         type: "list",
         label: "Resolutions to keep",
-        description: "One per line: 2160p, 1080p, 720p, 480p, unknown.",
+        description: "Versions in any other resolution are hidden.",
         default: [
           "2160p",
           "1080p",
           "720p",
           "480p",
           "unknown"
+        ],
+        options: [
+          {
+            value: "2160p",
+            label: "4K (2160p)"
+          },
+          {
+            value: "1080p",
+            label: "1080p"
+          },
+          {
+            value: "720p",
+            label: "720p"
+          },
+          {
+            value: "480p",
+            label: "480p"
+          },
+          {
+            value: "unknown",
+            label: "Unknown"
+          }
         ]
       },
       {
         key: "codecs",
         type: "list",
         label: "Video codecs to keep",
-        description: "h264, h265, av1, vp9, mpeg2 \u2014 empty keeps every codec.",
-        default: []
+        description: "None picked keeps every codec.",
+        default: [],
+        options: [
+          {
+            value: "h264",
+            label: "H.264 / AVC"
+          },
+          {
+            value: "h265",
+            label: "H.265 / HEVC"
+          },
+          {
+            value: "av1",
+            label: "AV1"
+          },
+          {
+            value: "vp9",
+            label: "VP9"
+          },
+          {
+            value: "mpeg2",
+            label: "MPEG-2"
+          }
+        ]
       },
       {
         key: "hdr_allowed",
@@ -9211,26 +9255,333 @@ var manifest_default = {
         key: "languages",
         type: "list",
         label: "Only these languages",
-        description: "Two-letter codes, one per line \u2014 empty allows every language. MULTi / DUAL releases always pass.",
-        default: []
+        description: "None picked allows every language. MULTi / DUAL releases always pass.",
+        default: [],
+        options: [
+          {
+            value: "en",
+            label: "English (en)"
+          },
+          {
+            value: "de",
+            label: "German (de)"
+          },
+          {
+            value: "fr",
+            label: "French (fr)"
+          },
+          {
+            value: "es",
+            label: "Spanish (es)"
+          },
+          {
+            value: "it",
+            label: "Italian (it)"
+          },
+          {
+            value: "pt",
+            label: "Portuguese (pt)"
+          },
+          {
+            value: "nl",
+            label: "Dutch (nl)"
+          },
+          {
+            value: "ru",
+            label: "Russian (ru)"
+          },
+          {
+            value: "pl",
+            label: "Polish (pl)"
+          },
+          {
+            value: "cs",
+            label: "Czech (cs)"
+          },
+          {
+            value: "hu",
+            label: "Hungarian (hu)"
+          },
+          {
+            value: "ro",
+            label: "Romanian (ro)"
+          },
+          {
+            value: "sv",
+            label: "Swedish (sv)"
+          },
+          {
+            value: "da",
+            label: "Danish (da)"
+          },
+          {
+            value: "no",
+            label: "Norwegian (no)"
+          },
+          {
+            value: "fi",
+            label: "Finnish (fi)"
+          },
+          {
+            value: "el",
+            label: "Greek (el)"
+          },
+          {
+            value: "tr",
+            label: "Turkish (tr)"
+          },
+          {
+            value: "ar",
+            label: "Arabic (ar)"
+          },
+          {
+            value: "he",
+            label: "Hebrew (he)"
+          },
+          {
+            value: "fa",
+            label: "Persian (fa)"
+          },
+          {
+            value: "hi",
+            label: "Hindi (hi)"
+          },
+          {
+            value: "ta",
+            label: "Tamil (ta)"
+          },
+          {
+            value: "te",
+            label: "Telugu (te)"
+          },
+          {
+            value: "zh",
+            label: "Chinese (zh)"
+          },
+          {
+            value: "ja",
+            label: "Japanese (ja)"
+          },
+          {
+            value: "ko",
+            label: "Korean (ko)"
+          },
+          {
+            value: "th",
+            label: "Thai (th)"
+          },
+          {
+            value: "vi",
+            label: "Vietnamese (vi)"
+          },
+          {
+            value: "id",
+            label: "Indonesian (id)"
+          },
+          {
+            value: "uk",
+            label: "Ukrainian (uk)"
+          },
+          {
+            value: "bg",
+            label: "Bulgarian (bg)"
+          },
+          {
+            value: "hr",
+            label: "Croatian (hr)"
+          },
+          {
+            value: "sr",
+            label: "Serbian (sr)"
+          }
+        ]
       },
       {
         key: "excluded_languages",
         type: "list",
         label: "Drop these languages",
-        description: "Two-letter codes, one per line.",
-        default: []
+        description: "Releases only in these languages are hidden.",
+        default: [],
+        options: [
+          {
+            value: "en",
+            label: "English (en)"
+          },
+          {
+            value: "de",
+            label: "German (de)"
+          },
+          {
+            value: "fr",
+            label: "French (fr)"
+          },
+          {
+            value: "es",
+            label: "Spanish (es)"
+          },
+          {
+            value: "it",
+            label: "Italian (it)"
+          },
+          {
+            value: "pt",
+            label: "Portuguese (pt)"
+          },
+          {
+            value: "nl",
+            label: "Dutch (nl)"
+          },
+          {
+            value: "ru",
+            label: "Russian (ru)"
+          },
+          {
+            value: "pl",
+            label: "Polish (pl)"
+          },
+          {
+            value: "cs",
+            label: "Czech (cs)"
+          },
+          {
+            value: "hu",
+            label: "Hungarian (hu)"
+          },
+          {
+            value: "ro",
+            label: "Romanian (ro)"
+          },
+          {
+            value: "sv",
+            label: "Swedish (sv)"
+          },
+          {
+            value: "da",
+            label: "Danish (da)"
+          },
+          {
+            value: "no",
+            label: "Norwegian (no)"
+          },
+          {
+            value: "fi",
+            label: "Finnish (fi)"
+          },
+          {
+            value: "el",
+            label: "Greek (el)"
+          },
+          {
+            value: "tr",
+            label: "Turkish (tr)"
+          },
+          {
+            value: "ar",
+            label: "Arabic (ar)"
+          },
+          {
+            value: "he",
+            label: "Hebrew (he)"
+          },
+          {
+            value: "fa",
+            label: "Persian (fa)"
+          },
+          {
+            value: "hi",
+            label: "Hindi (hi)"
+          },
+          {
+            value: "ta",
+            label: "Tamil (ta)"
+          },
+          {
+            value: "te",
+            label: "Telugu (te)"
+          },
+          {
+            value: "zh",
+            label: "Chinese (zh)"
+          },
+          {
+            value: "ja",
+            label: "Japanese (ja)"
+          },
+          {
+            value: "ko",
+            label: "Korean (ko)"
+          },
+          {
+            value: "th",
+            label: "Thai (th)"
+          },
+          {
+            value: "vi",
+            label: "Vietnamese (vi)"
+          },
+          {
+            value: "id",
+            label: "Indonesian (id)"
+          },
+          {
+            value: "uk",
+            label: "Ukrainian (uk)"
+          },
+          {
+            value: "bg",
+            label: "Bulgarian (bg)"
+          },
+          {
+            value: "hr",
+            label: "Croatian (hr)"
+          },
+          {
+            value: "sr",
+            label: "Serbian (sr)"
+          }
+        ]
       },
       {
         key: "sort_order",
         type: "list",
         label: "Sort by",
-        description: "In order: resolution, cached, seeders, size.",
+        description: "Drag into order \u2014 the first rule decides, the next breaks ties.",
         default: [
           "resolution",
           "cached",
           "seeders",
           "size"
+        ],
+        ordered: true,
+        options: [
+          {
+            value: "resolution",
+            label: "Resolution"
+          },
+          {
+            value: "quality",
+            label: "Quality (Remux \u203A BluRay \u203A WEB)"
+          },
+          {
+            value: "cached",
+            label: "Cached first"
+          },
+          {
+            value: "seeders",
+            label: "Seeders"
+          },
+          {
+            value: "size",
+            label: "Size, largest first"
+          },
+          {
+            value: "size_desc",
+            label: "Size, smallest first"
+          },
+          {
+            value: "name",
+            label: "Name"
+          }
         ]
       },
       {
@@ -9301,17 +9652,738 @@ var manifest_default = {
           },
           {
             value: "custom",
-            label: "Custom (JSON below)"
+            label: "Custom (build it below)"
           }
         ]
       },
       {
         key: "formatter_json",
-        type: "textarea",
-        label: "Custom label format (JSON)",
+        type: "blocks",
+        label: "Custom labels",
         showIf: {
           key: "formatter_preset",
           equals: "custom"
+        },
+        description: "Drag blocks into the title and subtitle lines; pick each block's style from its menu.",
+        blocks: {
+          groups: [
+            {
+              id: "title",
+              label: "Title",
+              icon: "\u{1F3AC}"
+            },
+            {
+              id: "video",
+              label: "Video",
+              icon: "\u{1F4D0}"
+            },
+            {
+              id: "audio",
+              label: "Audio",
+              icon: "\u{1F3A7}"
+            },
+            {
+              id: "source",
+              label: "Source",
+              icon: "\u26A1"
+            },
+            {
+              id: "health",
+              label: "Size & health",
+              icon: "\u{1F4E6}"
+            },
+            {
+              id: "release",
+              label: "Release",
+              icon: "\u{1F3F7}\uFE0F"
+            },
+            {
+              id: "series",
+              label: "Series",
+              icon: "\u{1F4FA}"
+            },
+            {
+              id: "structure",
+              label: "Structure",
+              icon: "\u21B5"
+            }
+          ],
+          categories: [
+            {
+              value: "title",
+              label: "Title",
+              icon: "\u{1F3AC}",
+              group: "title",
+              styles: [
+                {
+                  value: "plain",
+                  label: "Plain (Dune Part Two)",
+                  sample: "Dune Part Two"
+                },
+                {
+                  value: "withYear",
+                  label: "With year (Dune Part Two (2024))",
+                  sample: "Dune Part Two (2024)"
+                },
+                {
+                  value: "withEdition",
+                  label: "With edition (Dune\u2026 \xB7 Director's Cut)",
+                  sample: "Dune Part Two \xB7 Director's Cut"
+                },
+                {
+                  value: "full",
+                  label: "Full (Dune Part Two (2024) \xB7 Director's Cut)",
+                  sample: "Dune Part Two (2024) \xB7 Director's Cut"
+                },
+                {
+                  value: "emoji",
+                  label: "Emoji (\u{1F3AC} Dune Part Two)",
+                  sample: "\u{1F3AC} Dune Part Two"
+                }
+              ]
+            },
+            {
+              value: "edition",
+              label: "Edition",
+              icon: "\u2702\uFE0F",
+              group: "title",
+              styles: [
+                {
+                  value: "text",
+                  label: "Text (Director's Cut)",
+                  sample: "Director's Cut"
+                },
+                {
+                  value: "bracket",
+                  label: "Bracket ([Director's Cut])",
+                  sample: "[Director's Cut]"
+                },
+                {
+                  value: "emoji",
+                  label: "Emoji (\u{1F3AC} Director's Cut)",
+                  sample: "\u{1F3AC} Director's Cut"
+                }
+              ]
+            },
+            {
+              value: "resolution",
+              label: "Resolution",
+              icon: "\u{1F4D0}",
+              group: "video",
+              styles: [
+                {
+                  value: "numbers",
+                  label: "Numbers (2160p / 1080p)",
+                  sample: "2160p"
+                },
+                {
+                  value: "names",
+                  label: "Names (4K / FHD / HD)",
+                  sample: "4K"
+                },
+                {
+                  value: "emoji",
+                  label: "Emoji (\u{1F525} 4K)",
+                  sample: "\u{1F525} 4K"
+                }
+              ]
+            },
+            {
+              value: "quality",
+              label: "Quality",
+              icon: "\u{1F4BF}",
+              group: "video",
+              styles: [
+                {
+                  value: "full",
+                  label: "Full (BluRay Remux)",
+                  sample: "Remux"
+                },
+                {
+                  value: "short",
+                  label: "Short (BR / RMX / WEB)",
+                  sample: "RMX"
+                },
+                {
+                  value: "tagged",
+                  label: "Tagged ([BluRay])",
+                  sample: "[Remux]"
+                }
+              ]
+            },
+            {
+              value: "hdr",
+              label: "HDR",
+              icon: "\u{1F308}",
+              group: "video",
+              styles: [
+                {
+                  value: "emoji",
+                  label: "Emoji (\u{1F308} HDR / \u{1F31F} DV)",
+                  sample: "\u{1F308} HDR \u{1F31F} DV"
+                },
+                {
+                  value: "text",
+                  label: "Text (HDR \xB7 DV)",
+                  sample: "HDR \xB7 DV"
+                },
+                {
+                  value: "bracket",
+                  label: "Bracket ([HDR][DV])",
+                  sample: "[HDR][DV]"
+                }
+              ]
+            },
+            {
+              value: "codec",
+              label: "Codec",
+              icon: "\u{1F39E}\uFE0F",
+              group: "video",
+              styles: [
+                {
+                  value: "modern",
+                  label: "Modern (HEVC / AVC)",
+                  sample: "HEVC"
+                },
+                {
+                  value: "encoder",
+                  label: "Encoder (x265 / x264)",
+                  sample: "x265"
+                },
+                {
+                  value: "emoji",
+                  label: "Emoji (\u{1F39E}\uFE0F HEVC)",
+                  sample: "\u{1F39E}\uFE0F HEVC"
+                }
+              ]
+            },
+            {
+              value: "audio",
+              label: "Audio",
+              icon: "\u{1F3A7}",
+              group: "audio",
+              styles: [
+                {
+                  value: "text",
+                  label: "Text (Atmos / DTS-HD)",
+                  sample: "TrueHD"
+                },
+                {
+                  value: "emoji",
+                  label: "Emoji (\u{1F3A7} Atmos)",
+                  sample: "\u{1F3A7} TrueHD"
+                }
+              ]
+            },
+            {
+              value: "channels",
+              label: "Channels",
+              icon: "\u{1F50A}",
+              group: "audio",
+              styles: [
+                {
+                  value: "number",
+                  label: "Number (5.1 / 7.1)",
+                  sample: "7.1"
+                },
+                {
+                  value: "emoji",
+                  label: "Emoji (\u{1F50A} 5.1)",
+                  sample: "\u{1F50A} 7.1"
+                }
+              ]
+            },
+            {
+              value: "languages",
+              label: "Languages",
+              icon: "\u{1F310}",
+              group: "audio",
+              styles: [
+                {
+                  value: "flags",
+                  label: "Flags (\u{1F1FA}\u{1F1F8} \u{1F1EA}\u{1F1F8})",
+                  sample: "\u{1F1FA}\u{1F1F8} \u{1F1EA}\u{1F1F8} \u{1F1EB}\u{1F1F7}"
+                },
+                {
+                  value: "codes",
+                  label: "Codes (EN \xB7 ES)",
+                  sample: "EN \xB7 ES \xB7 FR"
+                },
+                {
+                  value: "compact",
+                  label: "Compact (\u{1F310} 3 langs)",
+                  sample: "\u{1F310} 3 langs"
+                }
+              ]
+            },
+            {
+              value: "sourceType",
+              label: "Source type",
+              icon: "\u26A1",
+              group: "source",
+              styles: [
+                {
+                  value: "emoji",
+                  label: "Emoji (\u26A1 Debrid / \u{1F331} P2P)",
+                  sample: "\u26A1 TB"
+                },
+                {
+                  value: "text",
+                  label: "Text ([Debrid] / [P2P])",
+                  sample: "[TB]"
+                }
+              ]
+            },
+            {
+              value: "cache",
+              label: "Cache",
+              icon: "\u{1F4BE}",
+              group: "source",
+              styles: [
+                {
+                  value: "emoji",
+                  label: "Emoji (\u26A1 / \u2754 / \u23F3)",
+                  sample: "\u26A1 TB"
+                },
+                {
+                  value: "text",
+                  label: "Text ([RD+] / [RD?] / [Download])",
+                  sample: "[TB+]"
+                },
+                {
+                  value: "name",
+                  label: "Provider name (Real-Debrid)",
+                  sample: "TorBox"
+                }
+              ]
+            },
+            {
+              value: "size",
+              label: "Size",
+              icon: "\u{1F4E6}",
+              group: "health",
+              styles: [
+                {
+                  value: "smart",
+                  label: "Smart (4.5 GB)",
+                  sample: "17.1 GB"
+                },
+                {
+                  value: "emoji",
+                  label: "Emoji (\u{1F4E6} 4.5 GB)",
+                  sample: "\u{1F4E6} 17.1 GB"
+                },
+                {
+                  value: "compact",
+                  label: "Compact (4.5G)",
+                  sample: "17.1G"
+                }
+              ]
+            },
+            {
+              value: "seeders",
+              label: "Seeders",
+              icon: "\u{1F464}",
+              group: "health",
+              styles: [
+                {
+                  value: "number",
+                  label: "Number (245)",
+                  sample: "245"
+                },
+                {
+                  value: "emoji",
+                  label: "Emoji (\u{1F464} 245)",
+                  sample: "\u{1F464} 245"
+                }
+              ]
+            },
+            {
+              value: "releaseGroup",
+              label: "Release group",
+              icon: "\u{1F3F7}\uFE0F",
+              group: "release",
+              styles: [
+                {
+                  value: "text",
+                  label: "Text (FLUX)",
+                  sample: "FLUX"
+                },
+                {
+                  value: "bracket",
+                  label: "Bracket ([FLUX])",
+                  sample: "[FLUX]"
+                },
+                {
+                  value: "tagged",
+                  label: "Tagged (\u{1F3F7}\uFE0F FLUX)",
+                  sample: "\u{1F3F7}\uFE0F FLUX"
+                }
+              ]
+            },
+            {
+              value: "seasonEpisode",
+              label: "Season / episode",
+              icon: "\u{1F4FA}",
+              group: "series",
+              styles: [
+                {
+                  value: "full",
+                  label: "Full (S01E05)",
+                  sample: "S01E05"
+                },
+                {
+                  value: "short",
+                  label: "Short (1x05)",
+                  sample: "1x05"
+                },
+                {
+                  value: "compact",
+                  label: "Compact (s01\xB7e05)",
+                  sample: "s01\xB7e05"
+                }
+              ]
+            },
+            {
+              value: "episodeName",
+              label: "Episode name",
+              icon: "\u{1F3AC}",
+              group: "series",
+              styles: [
+                {
+                  value: "plain",
+                  label: "Plain (Pilot)",
+                  sample: "Pilot"
+                },
+                {
+                  value: "bracket",
+                  label: "Bracket ([Pilot])",
+                  sample: "[Pilot]"
+                },
+                {
+                  value: "emoji",
+                  label: "Emoji (\u{1F3AC} Pilot)",
+                  sample: "\u{1F3AC} Pilot"
+                }
+              ]
+            },
+            {
+              value: "pack",
+              label: "Pack",
+              icon: "\u{1F4E6}",
+              group: "series",
+              styles: [
+                {
+                  value: "bracket",
+                  label: "Bracket ([Pack])",
+                  sample: "[Pack]"
+                },
+                {
+                  value: "emoji",
+                  label: "Emoji (\u{1F4E6} Pack)",
+                  sample: "\u{1F4E6} Pack"
+                },
+                {
+                  value: "short",
+                  label: "Short ([S1 Pack])",
+                  sample: "[S01 Pack]"
+                }
+              ]
+            },
+            {
+              value: "addon",
+              label: "Indexer",
+              icon: "\u{1F50D}",
+              group: "source",
+              styles: [
+                {
+                  value: "name",
+                  label: "Name (Comet)",
+                  sample: "Comet"
+                },
+                {
+                  value: "bracket",
+                  label: "Bracket ([Comet])",
+                  sample: "[Comet]"
+                },
+                {
+                  value: "emoji",
+                  label: "Emoji (\u{1F50D} Comet)",
+                  sample: "\u{1F50D} Comet"
+                }
+              ]
+            },
+            {
+              value: "filename",
+              label: "Filename",
+              icon: "\u{1F4C1}",
+              group: "release",
+              styles: [
+                {
+                  value: "full",
+                  label: "Full (full filename)",
+                  sample: "Dune.Part.Two.2024.Directors.Cut.2160p.UHD.BluRay.REMUX.DV.HDR.HEVC.TrueHD.Atmos.7.1-FLUX.mkv"
+                },
+                {
+                  value: "truncated",
+                  label: "Truncated (40 chars)",
+                  sample: "Dune.Part.Two.2024.Directors.Cut.2160\u2026"
+                },
+                {
+                  value: "emoji",
+                  label: "Emoji (\u{1F4C1} filename)",
+                  sample: "\u{1F4C1} Dune.Part.Two.2024.Directors.Cut.2160p.UHD.BluRay.REMUX.DV.HDR.HEVC.TrueHD.Atmos.7.1-FLUX.mkv"
+                }
+              ]
+            },
+            {
+              value: "separator",
+              label: "Separator",
+              icon: "\xB7",
+              group: "structure",
+              repeatable: true,
+              styles: [
+                {
+                  value: "dot",
+                  label: "Dot ( \xB7 )",
+                  sample: "\xB7"
+                },
+                {
+                  value: "pipe",
+                  label: "Pipe ( | )",
+                  sample: "|"
+                },
+                {
+                  value: "dash",
+                  label: "Dash ( \u2013 )",
+                  sample: "\u2013"
+                },
+                {
+                  value: "bullet",
+                  label: "Bullet ( \u2022 )",
+                  sample: "\u2022"
+                }
+              ]
+            },
+            {
+              value: "newline",
+              label: "New line",
+              icon: "\u21B5",
+              group: "structure",
+              repeatable: true,
+              styles: [
+                {
+                  value: "break",
+                  label: "New line",
+                  sample: "\n"
+                }
+              ]
+            }
+          ],
+          presets: [
+            {
+              value: "default",
+              label: "Default",
+              layout: {
+                title: {
+                  separator: " ",
+                  blocks: [
+                    {
+                      category: "cache",
+                      style: "emoji"
+                    },
+                    {
+                      category: "addon",
+                      style: "bracket"
+                    },
+                    {
+                      category: "resolution",
+                      style: "names"
+                    },
+                    {
+                      category: "seasonEpisode",
+                      style: "short"
+                    },
+                    {
+                      category: "pack",
+                      style: "short"
+                    }
+                  ]
+                },
+                subtitle: [
+                  {
+                    separator: " \xB7 ",
+                    blocks: [
+                      {
+                        category: "episodeName",
+                        style: "plain"
+                      }
+                    ]
+                  },
+                  {
+                    separator: " \xB7 ",
+                    blocks: [
+                      {
+                        category: "quality",
+                        style: "full"
+                      },
+                      {
+                        category: "codec",
+                        style: "modern"
+                      },
+                      {
+                        category: "hdr",
+                        style: "emoji"
+                      }
+                    ]
+                  },
+                  {
+                    separator: " \xB7 ",
+                    blocks: [
+                      {
+                        category: "audio",
+                        style: "text"
+                      },
+                      {
+                        category: "channels",
+                        style: "number"
+                      },
+                      {
+                        category: "languages",
+                        style: "flags"
+                      }
+                    ]
+                  },
+                  {
+                    separator: " \xB7 ",
+                    blocks: [
+                      {
+                        category: "size",
+                        style: "emoji"
+                      },
+                      {
+                        category: "seeders",
+                        style: "emoji"
+                      },
+                      {
+                        category: "releaseGroup",
+                        style: "tagged"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              value: "minimal",
+              label: "Minimal",
+              layout: {
+                title: {
+                  separator: " ",
+                  blocks: [
+                    {
+                      category: "resolution",
+                      style: "names"
+                    },
+                    {
+                      category: "seasonEpisode",
+                      style: "short"
+                    },
+                    {
+                      category: "pack",
+                      style: "bracket"
+                    }
+                  ]
+                },
+                subtitle: [
+                  {
+                    separator: " \xB7 ",
+                    blocks: [
+                      {
+                        category: "episodeName",
+                        style: "plain"
+                      },
+                      {
+                        category: "quality",
+                        style: "short"
+                      },
+                      {
+                        category: "size",
+                        style: "smart"
+                      },
+                      {
+                        category: "languages",
+                        style: "codes"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              value: "prism",
+              label: "Prism",
+              layout: {
+                title: {
+                  separator: " ",
+                  blocks: [
+                    {
+                      category: "resolution",
+                      style: "emoji"
+                    },
+                    {
+                      category: "cache",
+                      style: "emoji"
+                    },
+                    {
+                      category: "seasonEpisode",
+                      style: "short"
+                    }
+                  ]
+                },
+                subtitle: [
+                  {
+                    separator: " ",
+                    blocks: [
+                      {
+                        category: "episodeName",
+                        style: "emoji"
+                      },
+                      {
+                        category: "quality",
+                        style: "tagged"
+                      },
+                      {
+                        category: "hdr",
+                        style: "emoji"
+                      },
+                      {
+                        category: "audio",
+                        style: "emoji"
+                      }
+                    ]
+                  },
+                  {
+                    separator: " ",
+                    blocks: [
+                      {
+                        category: "size",
+                        style: "emoji"
+                      },
+                      {
+                        category: "seeders",
+                        style: "emoji"
+                      },
+                      {
+                        category: "addon",
+                        style: "emoji"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
