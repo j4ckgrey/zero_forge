@@ -1,7 +1,7 @@
 {
   "id": "zero.forge",
   "name": "Forge",
-  "version": "2.0.8",
+  "version": "2.0.9",
   "description": "Streams for movies and shows: indexers (Torrentio, Zilean, Torznab/Newznab, Comet, EasyNews, TorBox search, Stremio addons) resolved through debrid or usenet — with a built-in usenet engine. Offers debrid to other add-ons, and books over usenet.",
   "resources": [
     "stream",

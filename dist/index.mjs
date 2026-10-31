@@ -8432,14 +8432,23 @@ async function syncNativeStreams(opts) {
       `${title} \u2014 ${screened.length} streams in ${tookSec}s \xB7 sources: ${sourcesStr}${cachedPart}${assumedPart}`
     );
   } else {
+    const otherEpisodes = parsed.length - seGated.length;
+    const byPrefs = seGated.length - filtered.length;
+    const dropped = [
+      otherEpisodes > 0 ? `${otherEpisodes} other episode${otherEpisodes === 1 ? "" : "s"}` : null,
+      byPrefs > 0 ? `${byPrefs} filtered by your stream prefs` : null
+    ].filter(Boolean).join(", ");
+    const found = `${rawCandidates.length} found (${sourcesStr})${dropped ? `, ${dropped}` : ""}`;
     let why;
     if (rawCandidates.length === 0) {
       why = `no candidates from ${sources2.length} source${sources2.length === 1 ? "" : "s"} (${sourcesStr})`;
+    } else if (filtered.length === 0) {
+      why = `${found}, none left to check`;
     } else if (prefs.excludeUncached && available.length === 0) {
       const names = accounts.filter((a) => a.resolver.verifiesCache !== false).map((a) => prettyProvider(a.row.provider)).join(" / ") || "debrid";
-      why = `${rawCandidates.length} found, none cached on ${names}; cached-only is on`;
+      why = `${found}, ${filtered.length} checked, none cached on ${names}; cached-only is on`;
     } else {
-      why = `${rawCandidates.length} found, all filtered out by your stream prefs`;
+      why = `${found}, ${available.length} available, none left after the usenet check`;
     }
     logger.warn("streams", `${title} \u2014 0 streams (${why}) in ${tookSec}s`);
   }
@@ -9115,7 +9124,7 @@ async function subtitles(type, id, extra) {
 var manifest_default = {
   id: "zero.forge",
   name: "Forge",
-  version: "2.0.8",
+  version: "2.0.9",
   description: "Streams for movies and shows: indexers (Torrentio, Zilean, Torznab/Newznab, Comet, EasyNews, TorBox search, Stremio addons) resolved through debrid or usenet \u2014 with a built-in usenet engine. Offers debrid to other add-ons, and books over usenet.",
   resources: [
     "stream",
