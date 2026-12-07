@@ -6021,6 +6021,25 @@ import { createHash as createHash4 } from "node:crypto";
 init_log();
 
 // src/filter.ts
+var TITLE_NOISE = /* @__PURE__ */ new Set(["the", "a", "an", "and", "us", "uk", "au", "nz", "ca"]);
+function titleWords(title) {
+  return title.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/['’]/g, "").split(/[^a-z0-9]+/).filter((w) => w && !TITLE_NOISE.has(w) && !/^(19|20)\d\d$/.test(w));
+}
+function isOtherShow(parsedTitle, wanted) {
+  if (!parsedTitle || !wanted) return false;
+  const got = titleWords(parsedTitle);
+  const want = titleWords(wanted);
+  if (!got.length || !want.length) return false;
+  if (got.length === want.length) {
+    const diff = got.filter((w, i) => w !== want[i]).length;
+    return want.length >= 3 && diff === 1;
+  }
+  return got.length > want.length && want.every((w, i) => got[i] === w);
+}
+function applyTitleGate(streams2, title) {
+  if (!title) return streams2;
+  return streams2.filter((s) => !isOtherShow(s.parsedTitle, title));
+}
 function applyFilters(streams2, prefs) {
   return streams2.filter((s) => matchesPrefs(s, prefs));
 }
@@ -8382,10 +8401,12 @@ async function syncNativeStreams(opts) {
     `Stage 1 search: ${rawCandidates.length} raw candidates (with infoHash: ${rawCandidates.filter((c) => c.infoHash).length}, with url: ${rawCandidates.filter((c) => c.url).length}, with nzb: ${rawCandidates.filter((c) => c.nzbId).length})`
   );
   const parsed = rawCandidates.map(parseCandidate);
-  const seGated = applySeasonEpisodeGate(parsed, query);
-  if (seGated.length !== parsed.length) {
+  const titled = applyTitleGate(parsed, query.title);
+  if (titled.length !== parsed.length) dbg(`Stage 2a title gate: ${parsed.length} \u2192 ${titled.length} (want "${query.title}")`);
+  const seGated = applySeasonEpisodeGate(titled, query);
+  if (seGated.length !== titled.length) {
     dbg(
-      `Stage 2a S/E gate: ${parsed.length} \u2192 ${seGated.length} (want ${query.kind}${query.season ? ` S${query.season}` : ""}${query.episode ? `E${query.episode}` : ""})`
+      `Stage 2b S/E gate: ${titled.length} \u2192 ${seGated.length} (want ${query.kind}${query.season ? ` S${query.season}` : ""}${query.episode ? `E${query.episode}` : ""})`
     );
   }
   const filtered = applyFilters(seGated, prefs);
@@ -8431,9 +8452,11 @@ async function syncNativeStreams(opts) {
       `${title} \u2014 ${screened.length} streams in ${tookSec}s \xB7 sources: ${sourcesStr}${cachedPart}${assumedPart}`
     );
   } else {
-    const otherEpisodes = parsed.length - seGated.length;
+    const otherShows = parsed.length - titled.length;
+    const otherEpisodes = titled.length - seGated.length;
     const byPrefs = seGated.length - filtered.length;
     const dropped = [
+      otherShows > 0 ? `${otherShows} of another show` : null,
       otherEpisodes > 0 ? `${otherEpisodes} other episode${otherEpisodes === 1 ? "" : "s"}` : null,
       byPrefs > 0 ? `${byPrefs} filtered by your stream prefs` : null
     ].filter(Boolean).join(", ");
@@ -9118,7 +9141,7 @@ async function subtitles(type, id, extra) {
 var manifest_default = {
   id: "zero.forge",
   name: "Forge",
-  version: "2.0.10",
+  version: "2.0.11",
   description: "Streams for movies and shows: indexers (Torrentio, Zilean, Torznab/Newznab, Comet, EasyNews, TorBox search, Stremio addons) resolved through debrid or usenet \u2014 with a built-in usenet engine. Offers debrid to other add-ons, and books over usenet.",
   resources: [
     "stream",
